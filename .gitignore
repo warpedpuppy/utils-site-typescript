@@ -32,3 +32,4 @@ yarn-error.log*
 
 /.REDACTED
 packages/core/dist
+REDACTED.md
