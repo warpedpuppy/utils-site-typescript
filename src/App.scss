@@ -218,3 +218,11 @@ pre {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones: the fixed footer only has room for its links row; the legal line
+   used to wrap and spill off-screen below the bar. */
+@media screen and (max-width: 767px) {
+  .site-footer__legal {
+    display: none;
+  }
+}

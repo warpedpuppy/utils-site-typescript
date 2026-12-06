@@ -21,6 +21,19 @@ function Examples() {
   const [className, setClassName] = useState<[string, string]>(["", ""]);
   const [open, setOpen] = useState<number>(-1);
   const [filterQuery, setFilterQuery] = useState<string>("");
+  // Phones: once the page is scrolled down to the menu, the now-playing
+  // strip offers a way back up instead.
+  const [scrolledDown, setScrolledDown] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolledDown(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  // Picking a new animation from the menu brings the stage back into view.
+  useEffect(() => {
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [exampleName]);
 
   const { getKeyAndInnerKeyFromRouteSlug } = ExamplesUtils();
   const { createChecklist } = CreateChecklists();
@@ -52,7 +65,25 @@ function Examples() {
     clickHandler,
     open,
     setOpen,
-    { query: filterQuery, setQuery: setFilterQuery }
+    { query: filterQuery, setQuery: setFilterQuery },
+    activeObject && (
+      <button
+        type="button"
+        className="now-playing"
+        onClick={(e) =>
+          scrolledDown
+            ? window.scrollTo({ top: 0, behavior: "smooth" })
+            : e.currentTarget
+                .closest(".example-page-checklist")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" })
+        }
+      >
+        <span className="now-playing__title">▶ {activeObject.title}</span>
+        <span className="now-playing__more">
+          {scrolledDown ? "back to top ↑" : "more animations ↓"}
+        </span>
+      </button>
+    )
   );
 
   useEffect(() => {

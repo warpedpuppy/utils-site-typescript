@@ -1,0 +1,38 @@
+// Desktop: invisible wrapper, no toggle.
+.mobile-more,
+.mobile-more__body {
+  display: contents;
+}
+
+.mobile-more__toggle {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .mobile-more,
+  .mobile-more__body {
+    display: block;
+  }
+
+  .mobile-more:not(.is-open) > .mobile-more__body {
+    display: none;
+  }
+
+  // Small text link; zero out the global comic <button> plate in every state.
+  .mobile-more__toggle,
+  .mobile-more__toggle:hover,
+  .mobile-more__toggle:focus-visible,
+  .mobile-more__toggle:active {
+    display: inline-block;
+    margin: 2px 0 0;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    color: var(--comic-blue);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+}

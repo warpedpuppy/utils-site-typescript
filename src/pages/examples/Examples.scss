@@ -1,7 +1,80 @@
 #example-page {
   position: relative;
-  top: 50px;
+  top: var(--menu-height);
   width: 100vw;
+}
+
+// ---------------------------------------------------------------------------
+// Phones: the animation IS the page. The stage is sized to the *small*
+// viewport (svh = the height left when the mobile browser toolbars are
+// showing), so it always sits fully above the fold. The example list drops
+// below it, with its filter bar peeking over the footer as a scroll cue.
+// Desktop is untouched: every rule lives inside this query.
+// ---------------------------------------------------------------------------
+@media screen and (max-width: 767px) {
+  $peek: 92px; // filter bar + now-playing strip show under the stage
+
+  #example-page {
+    top: var(--menu-height);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #primary-canvas {
+    order: 1;
+    flex: 0 0 auto; // base rule's flex:1 would ignore this height
+    height: calc(100vh - var(--menu-height) - var(--footer-height) - #{$peek});
+    height: calc(100svh - var(--menu-height) - var(--footer-height) - #{$peek});
+    min-height: 320px;
+    padding: 8px 8px 10px;
+  }
+
+  // Toolbar: buttons on one row, the demo's own controls (sliders etc.) on a
+  // second, single scrollable row so they never push the stage off-screen.
+  #primary-canvas--header {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    min-height: 0;
+    margin-bottom: 8px;
+    gap: 6px 8px;
+    padding: 0.4rem 0.5rem;
+
+    .primary-canvas-header-left {
+      width: 100%;
+
+      button {
+        flex: 1 1 0;
+        padding: 0.5rem 0.6rem;
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  #primary-canvas--header_extra_html {
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    &:empty { display: none; }
+
+    input[type="range"] { max-width: 45vw; }
+  }
+
+  // The stage takes every pixel the toolbar leaves.
+  #primary-canvas--content {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  .example-page-checklist {
+    order: 2;
+    width: 100%;
+    border-right: none;
+    border-top: 3px solid var(--comic-ink);
+  }
 }
 
 @media screen and (min-width: 768px) {

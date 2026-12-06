@@ -22,7 +22,8 @@ function CreateChecklists() {
       clickHandler: Nullable<Function> = null,
       open: Nullable<number> = null,
       setOpen: Nullable<Function> = null,
-      filter: Nullable<ChecklistFilter> = null
+      filter: Nullable<ChecklistFilter> = null,
+      afterFilter: ReactNode = null
     ) => {
       let returnArray: ReactNode[] = [];
       const query = filter?.query.trim().toLowerCase() ?? "";
@@ -146,6 +147,7 @@ function CreateChecklists() {
               />
             </div>
           )}
+          {afterFilter}
           {query !== "" && returnArray.length === 0 ? (
             <p className="checklist-no-matches">
               No animations match “{filter?.query.trim()}”.

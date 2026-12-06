@@ -30,6 +30,7 @@ function CanvasContainer({
   const [instanceOfClass, setInstanceOfClass] = useState<AnimationInstance>();
   // Mirrors the instance's motion gate so the pause/play button re-renders.
   const [motionPlaying, setMotionPlaying] = useState(true);
+  const [captionExpanded, setCaptionExpanded] = useState(false);
   const location = useLocation();
   const lastAutoOpenedLocationKeyRef = useRef<string | null>(null);
   useEffect(() => {
@@ -79,7 +80,10 @@ function CanvasContainer({
         toggleMotionHandler={toggleMotionHandler}
       />
       <div id="primary-canvas--content">
-        <div id="primary-canvas--content--text"></div>
+        <div id="primary-canvas--content--text" className={captionExpanded ? "expanded" : ""}></div>
+        <button className="caption-toggle" onClick={() => setCaptionExpanded((expanded) => !expanded)} aria-expanded={captionExpanded} aria-label={captionExpanded ? "Collapse animation description" : "Expand animation description"}>
+          {captionExpanded ? "×" : "i"}
+        </button>
         {/* React must render this empty: the animation class owns its children
             (innerHTML = "" + appendChild). Any React child here collides with
             that imperative DOM and crashes on transition. */}

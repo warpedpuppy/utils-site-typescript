@@ -4,6 +4,7 @@
 import type { SyntheticEvent } from "react";
 import AmbientConceptCanvas from "../../components/AmbientConceptCanvas/AmbientConceptCanvas";
 import LazyMount from "../../components/LazyMount/LazyMount";
+import MobileMore from "../../components/MobileMore/MobileMore";
 import { apiEntries, conceptGroups, CONCEPT_PREFIX } from "./apiModel";
 import { getEntryUsageLead, getModuleDocMode } from "./docsManifest";
 
@@ -55,12 +56,14 @@ export function Overview({ onPick }: { onPick: (name: string, conceptId: string)
       <section className="api-docs__section">
         <div className="api-docs__section-head">
           <h2>The math beneath the animation</h2>
+          <MobileMore>
           <p>
             {total} functions, grouped by the idea they teach — not by file. Every
             one is a pure, typed, tested piece of the math that makes a thing move.
             Pick a concept, then click any name to read its full signature, params,
             and a runnable example.
           </p>
+          </MobileMore>
         </div>
         <div className="api-docs__grid">
           {conceptGroups.map((group) => (
@@ -77,10 +80,12 @@ export function Overview({ onPick }: { onPick: (name: string, conceptId: string)
                 </LazyMount>
               </div>
               <h3>{group.title}</h3>
+              <MobileMore>
               <p>{group.blurb}</p>
               <p className="api-docs__card-count">
                 {group.items.length} function{group.items.length === 1 ? "" : "s"}
               </p>
+              </MobileMore>
               <div className="api-docs__chips">
                 {group.items.map((item) => {
                   const tipId = `chip-tip-${item.module}-${item.name}`;
@@ -114,11 +119,13 @@ export function Overview({ onPick }: { onPick: (name: string, conceptId: string)
       <section className="api-docs__section">
         <div className="api-docs__section-head">
           <h2>From primitives to finished effects</h2>
+          <MobileMore>
           <p>
             The same math, composed into drop-in canvas pieces. This is the
             planned follow-on package surface: each effect creates a canvas,
             runs its own loop, and hands back a lifecycle handle.
           </p>
+          </MobileMore>
         </div>
         <pre className="api-docs__wide-code"><code>{`import { mountGlitter } from "@utilspalooza/effects";
 

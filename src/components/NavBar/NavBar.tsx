@@ -11,7 +11,7 @@ function NavBar() {
   }, [location.pathname]);
 
   return (
-    <nav className="site-nav">
+    <nav className={`site-nav${location.pathname.startsWith("/examples") ? " site-nav--examples" : ""}`}>
       <div className="site-nav__brand">
         <div className="logo-container">
           <UtilspaloozaLogo />
@@ -28,7 +28,15 @@ function NavBar() {
         <span></span>
         <span></span>
       </div>
-      <div id="nav-links" className={collapsed ? "collapsed" : ""}>
+      {/* Any link tap closes the menu, even one to the page you're already on
+          (that tap doesn't change the path, so the effect above won't fire). */}
+      <div
+        id="nav-links"
+        className={collapsed ? "collapsed" : ""}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) setCollapsed(false);
+        }}
+      >
         <NavLink to="/quickstart">start here</NavLink>
         <NavLink to="/examples">examples</NavLink>
         <NavLink to="/create-json">copy code</NavLink>

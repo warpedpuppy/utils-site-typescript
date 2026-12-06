@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import AmbientConceptCanvas from "../../components/AmbientConceptCanvas/AmbientConceptCanvas";
 import CopyInstall from "../../components/CopyInstall/CopyInstall";
 import LazyMount from "../../components/LazyMount/LazyMount";
+import MobileMore from "../../components/MobileMore/MobileMore";
 import {
   CORE_LICENSE,
   CORE_VERSION,
@@ -396,11 +397,13 @@ function Documentation({
     <section className="api-docs__section api-docs__newsstand">
       <div className="api-docs__section-head">
         <h2>Function Reference</h2>
+        <MobileMore>
         <p>
           Racked like a newsstand: ten chapters in teaching order, every function its
           own issue. Pick a cover and it opens the whole story — see the math move,
           understand it, take the code. Or type a name below to jump straight there.
         </p>
+        </MobileMore>
       </div>
 
       <div className="api-docs__filter">
@@ -447,6 +450,7 @@ function Documentation({
               <span className="api-docs__shelf-no">CH.{chapterNo}</span>
               <h3>{chapter.title}</h3>
             </header>
+            <MobileMore>
             <p className="api-docs__shelf-blurb">{chapter.blurb}</p>
             {chapter.moduleGroups.map(
               ([module]) =>
@@ -473,6 +477,7 @@ function Documentation({
                   </article>
                 ),
             )}
+            </MobileMore>
             <div className="api-docs__tile-grid">
               {chapter.moduleGroups.flatMap(([module, entries]) =>
                 entries.map((entry) => {
@@ -514,7 +519,9 @@ function Documentation({
             {/* The narrator's page-turn to the next shelf. Hidden while
                 filtering: a partial shelf's "next chapter" may not be shown. */}
             {!isFiltering && chapter.handoff && (
-              <p className="api-docs__handoff api-docs__handoff--shelf">{chapter.handoff}</p>
+              <MobileMore>
+                <p className="api-docs__handoff api-docs__handoff--shelf">{chapter.handoff}</p>
+              </MobileMore>
             )}
           </section>
         );
@@ -558,6 +565,7 @@ function ApiDocs() {
       <section className="api-docs__intro">
         <p className="api-docs__eyebrow">the library behind the lessons</p>
         <h1>See the math that makes things move.</h1>
+        <MobileMore label="about this library">
         <p>
           Every animation on this site comes apart into small, nameable pieces of
           math — a lerp, an easing curve, a vector reflection. This is that toolbox:
@@ -586,6 +594,7 @@ function ApiDocs() {
             source on GitHub ↗
           </a>
         </p>
+        </MobileMore>
       </section>
 
       <nav className="api-docs__tabs" role="tablist">
