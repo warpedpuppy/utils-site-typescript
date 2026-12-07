@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import SiteData from "../../SiteData";
+import SiteData from "../../registry/SiteData";
 import { CODEPEN_GALLERY } from "./pens";
 import { ALL_RECORDS } from "../../registry";
 import { CODEPEN_FUNCTION_SOURCES } from "./generatedCodepenSources";

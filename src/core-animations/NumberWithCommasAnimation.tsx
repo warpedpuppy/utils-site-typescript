@@ -1,6 +1,6 @@
 import { CollisionDetectionObject } from "../types/types";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { numberWithCommas } from "../pages/createJSON/formulas/simpleEquations/NumberWIthCommas";
+import { numberWithCommas } from "../formulas/simpleEquations/NumberWithCommas";
 
 export function drawFormatNumberWithCommas(
   ctx: CanvasRenderingContext2D,

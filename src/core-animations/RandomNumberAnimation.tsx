@@ -1,6 +1,6 @@
 import { CollisionDetectionObject } from "../types/types";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { randomNumberBetween } from "../pages/createJSON/formulas/simpleEquations/RandomNumberBetween";
+import { randomNumberBetween } from "../formulas/simpleEquations/RandomNumberBetween";
 
 export function drawRandomNumberBetween(
   ctx: CanvasRenderingContext2D,

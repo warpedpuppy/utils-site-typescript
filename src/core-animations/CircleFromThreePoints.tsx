@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { circleFromThreePoints as CircleFromThreePointsFunc } from "@utilspalooza/core/CircleFromThreePoints";
-import { circleFromThreePoints as circleFromThreePointsFormula } from "../pages/createJSON/formulas/animation/CircleFromThreePoints";
+import { circleFromThreePoints as circleFromThreePointsFormula } from "../formulas/animation/CircleFromThreePoints";
 
 function drawCircleFromThreePoints(
   ctx: CanvasRenderingContext2D,

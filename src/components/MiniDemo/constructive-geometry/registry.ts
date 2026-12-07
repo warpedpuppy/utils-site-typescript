@@ -7,7 +7,7 @@
 // hitTest is deliberately NOT in this table — its dispatch (getDragState in
 // drag.ts) has intentional layered/fall-through logic across kinds that does not
 // reduce to a flat per-kind lookup.
-import type { GeometryDemoKind } from "../constructiveGeometryDemos";
+import type { GeometryDemoKind } from "./constructiveGeometryDemos";
 import type { SceneData, SceneInputs } from "./types";
 import { buildCircleScene, drawCircleScene } from "./circle";
 import { buildDistanceScene, drawDistanceScene } from "./distance";

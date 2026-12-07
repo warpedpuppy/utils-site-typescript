@@ -1,5 +1,5 @@
 import { makeScalarTransformAnimation } from "./scalarTransformAnimation";
-import { lerpDemo } from "../components/MiniDemo/scalarTransforms";
-import { lerp as lerpFormula } from "../pages/createJSON/formulas/animation/Lerp";
+import { lerpDemo } from "../components/MiniDemo/scalar/scalarTransforms";
+import { lerp as lerpFormula } from "../formulas/animation/Lerp";
 
 export default makeScalarTransformAnimation(lerpDemo, lerpFormula);

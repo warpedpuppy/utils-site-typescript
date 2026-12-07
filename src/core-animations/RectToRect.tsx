@@ -1,7 +1,7 @@
 import AnimationBaseClass from "./AnimationBaseClass";
-import { RectangleObject } from "../pages/createJSON/formulas/animation/Rectangle";
-import { polygonPolygon } from "../pages/createJSON/formulas/collision-detection/PolygonCollision";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
+import { RectangleObject } from "../formulas/animation/Rectangle";
+import { polygonPolygon } from "../formulas/collision-detection/PolygonCollision";
+import { sineCurve } from "../formulas/animation/SineCurve";
 
 export function drawRectToRect(
   ctx: CanvasRenderingContext2D,

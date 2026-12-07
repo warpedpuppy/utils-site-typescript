@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { quadraticBezier } from "@utilspalooza/core/QuadraticBezier";
-import { quadraticBezier as quadraticBezierFormula } from "../pages/createJSON/formulas/animation/QuadraticBezier";
+import { quadraticBezier as quadraticBezierFormula } from "../formulas/animation/QuadraticBezier";
 import { Point } from "../types/shapes";
 
 type HandleKey = "p0" | "p1" | "p2";

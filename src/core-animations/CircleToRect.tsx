@@ -1,8 +1,8 @@
 import { Circle } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { RectangleObject } from "../pages/createJSON/formulas/animation/Rectangle";
-import { polygonCircle } from "../pages/createJSON/formulas/collision-detection/PolygonCollision";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
+import { RectangleObject } from "../formulas/animation/Rectangle";
+import { polygonCircle } from "../formulas/collision-detection/PolygonCollision";
+import { sineCurve } from "../formulas/animation/SineCurve";
 
 export function drawCircleToRectangle(
   ctx: CanvasRenderingContext2D,

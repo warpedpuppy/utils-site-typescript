@@ -1,7 +1,7 @@
 import { Circle } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
-import { pointCircle } from "../pages/createJSON/formulas/collision-detection/PointCollision";
+import { sineCurve } from "../formulas/animation/SineCurve";
+import { pointCircle } from "../formulas/collision-detection/PointCollision";
 
 export function drawPointToCircle(
   ctx: CanvasRenderingContext2D,

@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { getPointOnLine as GetPointOnLineFunc } from "@utilspalooza/core/GetPointOnLine";
-import { GetPointOnLine as getPointOnLineFormula } from "../pages/createJSON/formulas/animation/GetPointOnLine";
+import { GetPointOnLine as getPointOnLineFormula } from "../formulas/animation/GetPointOnLine";
 
 const T_MIN = -0.4;
 const T_MAX = 1.4;

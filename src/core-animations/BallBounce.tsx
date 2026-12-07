@@ -1,7 +1,7 @@
 import { Ball } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { ballBounce as ballBouncePhysics } from "@utilspalooza/core/BallBounce";
-import { ballBounce as ballBounceFormula } from "../pages/createJSON/formulas/animation/BallBounce";
+import { ballBounce as ballBounceFormula } from "../formulas/animation/BallBounce";
 
 interface RainbowBall extends Ball {
   hue: number;

@@ -1,15 +1,15 @@
 import { RegistryRecord } from "../types";
 
-import { sineCurve as sineCurveFormula } from "../../pages/createJSON/formulas/animation/SineCurve";
-import { unitCirclePoint as unitCirclePointFormula } from "../../pages/createJSON/formulas/animation/UnitCirclePoint";
-import { findPointAroundCircle as findPointAroundCircleFormula } from "../../pages/createJSON/formulas/animation/FindPointAroundCircle";
-import { getRotation as getRotationFormula } from "../../pages/createJSON/formulas/animation/GetRotation";
-import { DistributeAroundCircle as distributeFormula } from "../../pages/createJSON/formulas/animation/DistributeAroundCircle";
+import { sineCurve as sineCurveFormula } from "../../formulas/animation/SineCurve";
+import { unitCirclePoint as unitCirclePointFormula } from "../../formulas/animation/UnitCirclePoint";
+import { findPointAroundCircle as findPointAroundCircleFormula } from "../../formulas/animation/FindPointAroundCircle";
+import { getRotation as getRotationFormula } from "../../formulas/animation/GetRotation";
+import { DistributeAroundCircle as distributeFormula } from "../../formulas/animation/DistributeAroundCircle";
 import {
   AngleLerpFormula,
   VectorReflectFormula,
   VectorRotateFormula,
-} from "../../animationExtraFormulas";
+} from "../animationExtraFormulas";
 
 export const TRIG_ANGLES_VECTORS: RegistryRecord[] = [
   {

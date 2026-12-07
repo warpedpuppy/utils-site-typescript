@@ -1,8 +1,8 @@
 import { Line, Polygon } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { RectangleObject } from "../pages/createJSON/formulas/animation/Rectangle";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
-import { LinePolygon } from "../pages/createJSON/formulas/collision-detection/LineCollision";
+import { RectangleObject } from "../formulas/animation/Rectangle";
+import { sineCurve } from "../formulas/animation/SineCurve";
+import { LinePolygon } from "../formulas/collision-detection/LineCollision";
 import { Point } from "../types/shapes";
 
 export function drawLineToRectangle(

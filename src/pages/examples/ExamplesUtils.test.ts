@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import animationManifest from "../../animationManifest";
+import animationManifest from "../../registry/animationManifest";
 import { getKeyAndInnerKeyFromSlug } from "./ExamplesUtils";
 
 function resolvedSlug(exampleSlug: string) {

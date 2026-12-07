@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { lerp as lerpFunction } from "@utilspalooza/core/Lerp";
-import { lerp as lerpFormula } from "../pages/createJSON/formulas/animation/Lerp";
+import { lerp as lerpFormula } from "../formulas/animation/Lerp";
 import { Point } from "../types/shapes";
 
 function drawLerp(

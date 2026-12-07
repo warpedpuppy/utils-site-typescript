@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import { Nullable } from "../types/types";
 import { lineLength as LineLengthFunc } from "@utilspalooza/core/LineLength";
-import { lineLength as lineLengthFormula } from "../pages/createJSON/formulas/animation/LineLength";
+import { lineLength as lineLengthFormula } from "../formulas/animation/LineLength";
 import AnimationBaseClass from "./AnimationBaseClass";
 
 function drawLineLength(

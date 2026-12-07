@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { sineCurve } from "@utilspalooza/core/SineCurve";
-import { sineCurve as sineCurveFormula } from "../pages/createJSON/formulas/animation/SineCurve";
+import { sineCurve as sineCurveFormula } from "../formulas/animation/SineCurve";
 
 function drawSineCurve(
   ctx: CanvasRenderingContext2D,

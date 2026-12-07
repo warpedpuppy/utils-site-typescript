@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { HueFamily, colorFamily, rgbToCss } from "@utilspalooza/core/Color";
-import { colorFamilyFormula } from "../pages/createJSON/formulas/usefulLittleThings/ColorFamily";
+import { colorFamilyFormula } from "../formulas/usefulLittleThings/ColorFamily";
 
 const ELI5 = `<h3>A "family" of color is just a slice of the wheel.</h3>
 <p>Every color has a <b>hue</b> — its angle (0–360°) on the color wheel. Reds sit

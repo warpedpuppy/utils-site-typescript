@@ -3,10 +3,10 @@ import { CodePenPayload } from "./codepen";
 // scripts/generate-codepen-sources.mjs. String literals survive minification;
 // runtime function serialization does not.
 import { CODEPEN_FUNCTION_SOURCES } from "./generatedCodepenSources";
-import { ballToBallBounce } from "../../pages/createJSON/formulas/animation/BallToBallBounce";
-import { lerp } from "../../pages/createJSON/formulas/animation/Lerp";
+import { ballToBallBounce } from "../../formulas/animation/BallToBallBounce";
+import { lerp } from "../../formulas/animation/Lerp";
 import { linear, easeIn, easeOut, easeInOut } from "@utilspalooza/core/Easing";
-import { DistributeAroundCircle } from "../../pages/createJSON/formulas/animation/DistributeAroundCircle";
+import { DistributeAroundCircle } from "../../formulas/animation/DistributeAroundCircle";
 import { pointToCircle } from "@utilspalooza/core/PointToCircle";
 import { circleToCircle } from "@utilspalooza/core/CircleToCircle";
 import { circleToRect } from "@utilspalooza/core/CircleToRect";

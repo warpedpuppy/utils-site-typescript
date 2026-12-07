@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { RGB, lerpColor, lerpColorHsl, rgbToCss } from "@utilspalooza/core/Color";
-import { lerpColor as lerpColorFormula } from "../pages/createJSON/formulas/usefulLittleThings/LerpColor";
+import { lerpColor as lerpColorFormula } from "../formulas/usefulLittleThings/LerpColor";
 
 const ELI5 = `<h3>Two ways to blend the same two colors.</h3>
 <p>The <b>top</b> bar mixes the red, green and blue channels straight across

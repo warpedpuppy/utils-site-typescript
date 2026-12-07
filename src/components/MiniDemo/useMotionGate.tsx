@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { allAnimationsPaused, onAllAnimationsPausedChange } from "../../motionPreference";
+import { allAnimationsPaused, onAllAnimationsPausedChange } from "../../hooks/motionPreference";
 
 /**
  * Shared motion gate for every mini-demo host that auto-sweeps.

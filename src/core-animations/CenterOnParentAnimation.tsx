@@ -1,6 +1,6 @@
 import { CollisionDetectionObject } from "../types/types";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { centerOnParent } from "../pages/createJSON/formulas/simpleEquations/CenterOnParent";
+import { centerOnParent } from "../formulas/simpleEquations/CenterOnParent";
 
 export function drawCenterOnParent(
   ctx: CanvasRenderingContext2D,

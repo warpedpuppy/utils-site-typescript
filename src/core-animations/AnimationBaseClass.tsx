@@ -1,6 +1,6 @@
 import { Nullable } from "../types/types";
 import { Point } from "../types/shapes";
-import { allAnimationsPaused } from "../motionPreference";
+import { allAnimationsPaused } from "../hooks/motionPreference";
 
 class AnimationBaseClass {
   static t = "";

@@ -4,7 +4,7 @@
 import { lerpAngle, shortestAngleBetween, wrapAngle } from "@utilspalooza/core/AngleInterpolation";
 import { getRotation } from "@utilspalooza/core/GetRotation";
 import type { HandlePair, PointPair, SceneData } from "./types";
-import type { ConstructiveGeometryDemoDef } from "../constructiveGeometryDemos";
+import type { ConstructiveGeometryDemoDef } from "./constructiveGeometryDemos";
 import {
   drawBackdrop,
   drawAxes,

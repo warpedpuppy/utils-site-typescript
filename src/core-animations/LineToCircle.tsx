@@ -1,7 +1,7 @@
 import { Line, Circle } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { lineCircle } from "../pages/createJSON/formulas/collision-detection/LineCollision";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
+import { lineCircle } from "../formulas/collision-detection/LineCollision";
+import { sineCurve } from "../formulas/animation/SineCurve";
 
 export function drawLineToCircle(
   ctx: CanvasRenderingContext2D,

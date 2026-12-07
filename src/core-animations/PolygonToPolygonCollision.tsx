@@ -1,7 +1,7 @@
 import AnimationBaseClass from "./AnimationBaseClass";
-import { polygonPolygon } from "../pages/createJSON/formulas/collision-detection/PolygonCollision";
-import { StarObject } from "../pages/createJSON/formulas/animation/Star";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
+import { polygonPolygon } from "../formulas/collision-detection/PolygonCollision";
+import { StarObject } from "../formulas/animation/Star";
+import { sineCurve } from "../formulas/animation/SineCurve";
 
 export function drawPolygonToPolygon(
   ctx: CanvasRenderingContext2D,

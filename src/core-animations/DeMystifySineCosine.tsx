@@ -1,7 +1,7 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { unitCirclePoint } from "@utilspalooza/core/UnitCirclePoint";
 import { radToDeg } from "@utilspalooza/core/RadToDeg";
-import { unitCirclePoint as unitCirclePointFormula } from "../pages/createJSON/formulas/animation/UnitCirclePoint";
+import { unitCirclePoint as unitCirclePointFormula } from "../formulas/animation/UnitCirclePoint";
 
 function drawDeMystifySineCosine(
   ctx: CanvasRenderingContext2D,

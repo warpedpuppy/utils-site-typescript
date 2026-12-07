@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { drawScalarMiniDemo } from "./drawScalarMiniDemo";
-import { SCALAR_DEMO_STEP } from "./scalarTransforms";
+import { drawScalarMiniDemo } from "./scalar/drawScalarMiniDemo";
+import { SCALAR_DEMO_STEP } from "./scalar/scalarTransforms";
 import { MotionToggle, useMotionGate } from "./useMotionGate";
 import "./MiniDemo.scss";
 

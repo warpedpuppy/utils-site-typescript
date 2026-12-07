@@ -1,5 +1,5 @@
 import { makeScalarTransformAnimation } from "./scalarTransformAnimation";
-import { inverseLerpDemo } from "../components/MiniDemo/scalarTransforms";
-import { inverseLerp as inverseLerpFormula } from "../pages/createJSON/formulas/animation/InverseLerp";
+import { inverseLerpDemo } from "../components/MiniDemo/scalar/scalarTransforms";
+import { inverseLerp as inverseLerpFormula } from "../formulas/animation/InverseLerp";
 
 export default makeScalarTransformAnimation(inverseLerpDemo, inverseLerpFormula);

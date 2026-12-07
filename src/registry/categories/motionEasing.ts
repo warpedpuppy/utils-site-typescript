@@ -1,12 +1,12 @@
 import { RegistryRecord } from "../types";
 
-import { ballBounce as ballBounceFormula } from "../../pages/createJSON/formulas/animation/BallBounce";
-import { SphereLighting } from "../../pages/createJSON/formulas/animation/OrbitalMotion";
-import { lerp as lerpFormula } from "../../pages/createJSON/formulas/animation/Lerp";
-import { Easing as easingFormula } from "../../pages/createJSON/formulas/animation/Easing";
-import { moveAlongLine as moveAlongLineFormula } from "../../pages/createJSON/formulas/animation/MoveAlongLine";
-import { quadraticBezier as quadraticBezierFormula } from "../../pages/createJSON/formulas/animation/QuadraticBezier";
-import { BezierFormula, SpringFormula } from "../../animationExtraFormulas";
+import { ballBounce as ballBounceFormula } from "../../formulas/animation/BallBounce";
+import { SphereLighting } from "../../formulas/animation/OrbitalMotion";
+import { lerp as lerpFormula } from "../../formulas/animation/Lerp";
+import { Easing as easingFormula } from "../../formulas/animation/Easing";
+import { moveAlongLine as moveAlongLineFormula } from "../../formulas/animation/MoveAlongLine";
+import { quadraticBezier as quadraticBezierFormula } from "../../formulas/animation/QuadraticBezier";
+import { BezierFormula, SpringFormula } from "../animationExtraFormulas";
 
 export const MOTION_EASING: RegistryRecord[] = [
   {

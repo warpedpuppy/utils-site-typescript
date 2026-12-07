@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { circleToCircle } from "@utilspalooza/core/CircleToCircle";
-import { circleCircle } from "../pages/createJSON/formulas/collision-detection/CircleCollision";
+import { circleCircle } from "../formulas/collision-detection/CircleCollision";
 
 interface FieldBall {
   x: number;

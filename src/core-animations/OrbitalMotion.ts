@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { findPointAroundCircle } from "@utilspalooza/core/FindPointAroundCircle";
-import { SphereLighting } from "../pages/createJSON/formulas/animation/OrbitalMotion";
+import { SphereLighting } from "../formulas/animation/OrbitalMotion";
 
 // SphereLighting calculates the highlight position on a sphere given the orbiter and light source positions
 // (Implementation moved to formulas/animation/OrbitalMotion.ts to satisfy CollisionDetectionObject interface)

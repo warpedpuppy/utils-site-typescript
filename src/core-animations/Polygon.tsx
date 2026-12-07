@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { createRect as Rectangle } from "@utilspalooza/core/Rectangle";
-import { RectangleObject as rectangleFormula } from "../pages/createJSON/formulas/animation/Rectangle";
+import { RectangleObject as rectangleFormula } from "../formulas/animation/Rectangle";
 
 function drawPolygon(ctx: CanvasRenderingContext2D, rect: { vertices: Point[] }, halfWidth: number, halfHeight: number): void {
   ctx.strokeStyle = "rgba(255,255,255,0.85)";

@@ -1,11 +1,11 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import {
   drawScalarMiniDemo,
-} from "../components/MiniDemo/drawScalarMiniDemo";
+} from "../components/MiniDemo/scalar/drawScalarMiniDemo";
 import {
   SCALAR_DEMO_STEP,
   ScalarTransformDemo,
-} from "../components/MiniDemo/scalarTransforms";
+} from "../components/MiniDemo/scalar/scalarTransforms";
 import { CollisionDetectionObject } from "../types/types";
 
 /**

@@ -5,7 +5,7 @@
 // callers wrap it in LazyMount so off-screen covers are fully unmounted and
 // their rAF loops cancelled.
 import { useEffect, useRef } from "react";
-import { allAnimationsPaused } from "../../motionPreference";
+import { allAnimationsPaused } from "../../hooks/motionPreference";
 import { CONCEPT_SCENES } from "./drawConceptScenes";
 import "./AmbientConceptCanvas.scss";
 

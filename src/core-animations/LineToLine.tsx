@@ -1,7 +1,7 @@
 import { Line } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { lineLine } from "../pages/createJSON/formulas/collision-detection/LineCollision";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
+import { lineLine } from "../formulas/collision-detection/LineCollision";
+import { sineCurve } from "../formulas/animation/SineCurve";
 
 export function drawLineToLine(
   ctx: CanvasRenderingContext2D,

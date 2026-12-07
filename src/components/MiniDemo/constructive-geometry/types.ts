@@ -1,5 +1,5 @@
 import type { Circle, Point } from "@utilspalooza/core";
-import type { ConstructiveGeometryDemoDef } from "../constructiveGeometryDemos";
+import type { ConstructiveGeometryDemoDef } from "./constructiveGeometryDemos";
 
 // Shared vocabulary for the constructive-geometry demos. These types used to
 // live at the top of ConstructiveGeometryDemo.tsx; they moved here so each

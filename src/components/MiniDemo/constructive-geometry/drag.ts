@@ -5,7 +5,7 @@
 import { polygonPoint } from "@utilspalooza/core/CollisionObjectAPI/PolygonPoint";
 import { unitCirclePoint } from "@utilspalooza/core/UnitCirclePoint";
 import type { Point } from "@utilspalooza/core";
-import type { ConstructiveGeometryDemoDef } from "../constructiveGeometryDemos";
+import type { ConstructiveGeometryDemoDef } from "./constructiveGeometryDemos";
 import type {
   CirclePair,
   PointPair,

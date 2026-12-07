@@ -1,19 +1,19 @@
 import { RegistryRecord } from "../types";
 
-import { ballToBallBounce as ballToBallBounceFormula } from "../../pages/createJSON/formulas/animation/BallToBallBounce";
-import { circleCircle } from "../../pages/createJSON/formulas/collision-detection/CircleCollision";
+import { ballToBallBounce as ballToBallBounceFormula } from "../../formulas/animation/BallToBallBounce";
+import { circleCircle } from "../../formulas/collision-detection/CircleCollision";
 import {
   lineCircle,
   lineLine,
   linePoint,
   LinePolygon,
-} from "../../pages/createJSON/formulas/collision-detection/LineCollision";
-import { pointCircle } from "../../pages/createJSON/formulas/collision-detection/PointCollision";
+} from "../../formulas/collision-detection/LineCollision";
+import { pointCircle } from "../../formulas/collision-detection/PointCollision";
 import {
   polygonCircle,
   polygonPoint,
   polygonPolygon,
-} from "../../pages/createJSON/formulas/collision-detection/PolygonCollision";
+} from "../../formulas/collision-detection/PolygonCollision";
 
 export const COLLISION_DETECTION: RegistryRecord[] = [
   {

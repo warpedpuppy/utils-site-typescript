@@ -6,7 +6,7 @@ import CopyInstall from "../../components/CopyInstall/CopyInstall";
 import {
   setAllAnimationsPaused,
   useAllAnimationsPaused,
-} from "../../motionPreference";
+} from "../../hooks/motionPreference";
 
 function Home() {
   const allPaused = useAllAnimationsPaused();

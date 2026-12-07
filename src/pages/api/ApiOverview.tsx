@@ -4,7 +4,7 @@
 import type { SyntheticEvent } from "react";
 import AmbientConceptCanvas from "../../components/AmbientConceptCanvas/AmbientConceptCanvas";
 import LazyMount from "../../components/LazyMount/LazyMount";
-import MobileMore from "../../components/MobileMore/MobileMore";
+import MobileMore from "./MobileMore/MobileMore";
 import { apiEntries, conceptGroups, CONCEPT_PREFIX } from "./apiModel";
 import { getEntryUsageLead, getModuleDocMode } from "./docsManifest";
 

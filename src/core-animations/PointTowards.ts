@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { getRotation } from "@utilspalooza/core/GetRotation";
-import { getRotation as getRotationFormula } from "../pages/createJSON/formulas/animation/GetRotation";
+import { getRotation as getRotationFormula } from "../formulas/animation/GetRotation";
 
 function pointsAroundCircle(
   circleCenter: Point,

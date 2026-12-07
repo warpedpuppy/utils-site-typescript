@@ -1,7 +1,7 @@
 import Template from "./animationTemplate";
 import { Flock } from "@utilspalooza/core/Boids";
 import type { Vector } from "@utilspalooza/core/types";
-import { BoidsObject } from "../pages/createJSON/formulas/animation/Boids";
+import { BoidsObject } from "../formulas/animation/Boids";
 
 /*
  * Murmuration (flocking starlings) — a real boids flock.

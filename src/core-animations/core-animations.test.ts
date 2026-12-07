@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
-import animationManifest from "../animationManifest";
+import animationManifest from "../registry/animationManifest";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,7 +21,7 @@ function extractImportPaths(source: string): string[] {
 // All animations must live in src/core-animations/ and nowhere else.
 
 describe("Consolidation rule: all animations in core-animations", () => {
-  const siteData = readSrc("SiteData.ts");
+  const siteData = readSrc("registry/SiteData.ts");
   const paths = extractImportPaths(siteData);
 
   it("SiteData.ts has no imports from pages/examples/animations", () => {

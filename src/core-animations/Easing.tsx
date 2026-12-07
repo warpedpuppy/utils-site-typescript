@@ -1,5 +1,5 @@
 import AnimationBaseClass from "./AnimationBaseClass";
-import { Easing as easingFormula } from "../pages/createJSON/formulas/animation/Easing";
+import { Easing as easingFormula } from "../formulas/animation/Easing";
 
 // ── Easing helpers ────────────────────────────────────────────────────────────
 

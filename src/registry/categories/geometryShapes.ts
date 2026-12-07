@@ -1,13 +1,13 @@
 import { RegistryRecord } from "../types";
 
-import { GetPointOnLine as getPointOnLineFormula } from "../../pages/createJSON/formulas/animation/GetPointOnLine";
-import { lineLength as lineLengthFormula } from "../../pages/createJSON/formulas/animation/LineLength";
-import { triangleDataFromLine as triangleDataFromLineFormula } from "../../pages/createJSON/formulas/animation/TriangleDataFromLine";
-import { StarObject as starFormula } from "../../pages/createJSON/formulas/animation/Star";
-import { RectangleObject as rectangleFormula } from "../../pages/createJSON/formulas/animation/Rectangle";
-import { equilateralTriangle as equilateralTriangleFormula } from "../../pages/createJSON/formulas/animation/EquilateralTriangle";
-import { circleFromThreePoints as circleFromThreePointsFormula } from "../../pages/createJSON/formulas/animation/CircleFromThreePoints";
-import { centerOnParent } from "../../pages/createJSON/formulas/simpleEquations/CenterOnParent";
+import { GetPointOnLine as getPointOnLineFormula } from "../../formulas/animation/GetPointOnLine";
+import { lineLength as lineLengthFormula } from "../../formulas/animation/LineLength";
+import { triangleDataFromLine as triangleDataFromLineFormula } from "../../formulas/animation/TriangleDataFromLine";
+import { StarObject as starFormula } from "../../formulas/animation/Star";
+import { RectangleObject as rectangleFormula } from "../../formulas/animation/Rectangle";
+import { equilateralTriangle as equilateralTriangleFormula } from "../../formulas/animation/EquilateralTriangle";
+import { circleFromThreePoints as circleFromThreePointsFormula } from "../../formulas/animation/CircleFromThreePoints";
+import { centerOnParent } from "../../formulas/simpleEquations/CenterOnParent";
 
 export const GEOMETRY_SHAPES: RegistryRecord[] = [
   {

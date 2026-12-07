@@ -7,21 +7,21 @@
 // entry name to the right component.
 import { Link } from "react-router-dom";
 import MiniDemo, { MiniDemoProps } from "../../components/MiniDemo/MiniDemo";
-import EasingMiniDemo from "../../components/MiniDemo/EasingMiniDemo";
-import InteractiveMiniDemo from "../../components/MiniDemo/InteractiveMiniDemo";
-import AnimateMiniDemo from "../../components/MiniDemo/AnimateMiniDemo";
-import ColorMiniDemo from "../../components/MiniDemo/ColorMiniDemo";
-import ConstructiveGeometryDemo from "../../components/MiniDemo/ConstructiveGeometryDemo";
-import AngleLerpMiniDemo from "../../components/MiniDemo/AngleLerpMiniDemo";
-import ShortestAngleBetweenMiniDemo from "../../components/MiniDemo/ShortestAngleBetweenMiniDemo";
-import WrapAngleMiniDemo from "../../components/MiniDemo/WrapAngleMiniDemo";
-import VecAddMiniDemo from "../../components/MiniDemo/VecAddMiniDemo";
-import VecReflectMiniDemo from "../../components/MiniDemo/VecReflectMiniDemo";
-import { INTERACTIVE_DEMOS } from "../../components/MiniDemo/interactiveDemos";
-import { ANIMATE_DEMOS } from "../../components/MiniDemo/animateDemos";
-import { COLOR_DEMOS } from "../../components/MiniDemo/colorDemos";
-import { CONSTRUCTIVE_GEOMETRY_DEMOS } from "../../components/MiniDemo/constructiveGeometryDemos";
-import { SCALAR_TRANSFORM_DEMOS } from "../../components/MiniDemo/scalarTransforms";
+import EasingMiniDemo from "../../components/MiniDemo/easing/EasingMiniDemo";
+import InteractiveMiniDemo from "../../components/MiniDemo/scalar/InteractiveMiniDemo";
+import AnimateMiniDemo from "../../components/MiniDemo/animate/AnimateMiniDemo";
+import ColorMiniDemo from "../../components/MiniDemo/color/ColorMiniDemo";
+import ConstructiveGeometryDemo from "../../components/MiniDemo/constructive-geometry/ConstructiveGeometryDemo";
+import AngleLerpMiniDemo from "../../components/MiniDemo/angles-vectors/AngleLerpMiniDemo";
+import ShortestAngleBetweenMiniDemo from "../../components/MiniDemo/angles-vectors/ShortestAngleBetweenMiniDemo";
+import WrapAngleMiniDemo from "../../components/MiniDemo/angles-vectors/WrapAngleMiniDemo";
+import VecAddMiniDemo from "../../components/MiniDemo/angles-vectors/VecAddMiniDemo";
+import VecReflectMiniDemo from "../../components/MiniDemo/angles-vectors/VecReflectMiniDemo";
+import { INTERACTIVE_DEMOS } from "../../components/MiniDemo/scalar/interactiveDemos";
+import { ANIMATE_DEMOS } from "../../components/MiniDemo/animate/animateDemos";
+import { COLOR_DEMOS } from "../../components/MiniDemo/color/colorDemos";
+import { CONSTRUCTIVE_GEOMETRY_DEMOS } from "../../components/MiniDemo/constructive-geometry/constructiveGeometryDemos";
+import { SCALAR_TRANSFORM_DEMOS } from "../../components/MiniDemo/scalar/scalarTransforms";
 import { pingPong } from "@utilspalooza/core/PingPong";
 import {
   linear, easeIn, easeOut, easeInOut,

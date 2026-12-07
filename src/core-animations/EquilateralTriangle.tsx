@@ -1,6 +1,6 @@
 import { Point } from "../types/shapes";
 import { equilateralTriangle as EquilateralTriangleFunc } from "@utilspalooza/core/EquilateralTriangle";
-import { equilateralTriangle as equilateralTriangleFormula } from "../pages/createJSON/formulas/animation/EquilateralTriangle";
+import { equilateralTriangle as equilateralTriangleFormula } from "../formulas/animation/EquilateralTriangle";
 import AnimationBaseClass from "./AnimationBaseClass";
 
 interface BackgroundTri {

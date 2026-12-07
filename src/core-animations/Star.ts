@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { starVertices } from "@utilspalooza/core/Star";
-import { StarObject as starFormula } from "../pages/createJSON/formulas/animation/Star";
+import { StarObject as starFormula } from "../formulas/animation/Star";
 
 function drawStar(ctx: CanvasRenderingContext2D, star: { vertices: Point[] }, halfWidth: number, halfHeight: number): void {
   ctx.strokeStyle = "rgba(255,255,255,0.85)";

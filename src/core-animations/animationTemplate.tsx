@@ -1,5 +1,5 @@
 import { Point, Nullable } from "../types/types";
-import { allAnimationsPaused } from "../motionPreference";
+import { allAnimationsPaused } from "../hooks/motionPreference";
 
 class Template {
   static t = "";

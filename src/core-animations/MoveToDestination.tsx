@@ -1,7 +1,7 @@
 import { Point } from "../types/shapes";
 import AnimationBaseClass from "./AnimationBaseClass";
 import { moveAlongLine } from "@utilspalooza/core/MoveAlongLine";
-import { moveAlongLine as moveAlongLineFormula } from "../pages/createJSON/formulas/animation/MoveAlongLine";
+import { moveAlongLine as moveAlongLineFormula } from "../formulas/animation/MoveAlongLine";
 import { getRotation } from "@utilspalooza/core/GetRotation";
 
 function drawMoveToDestination(

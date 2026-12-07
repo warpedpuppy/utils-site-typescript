@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import animationManifest from "../animationManifest";
+import animationManifest from "./animationManifest";
 import { ALL_RECORDS } from "./index";
 import { EXAMPLE_CORE_ROWS } from "./exampleCoreLinks";
 import { CODEPEN_GALLERY } from "../pages/studio/pens";

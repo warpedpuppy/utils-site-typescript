@@ -1,12 +1,12 @@
 import { RegistryRecord } from "../types";
 
-import { degToRad } from "../../pages/createJSON/formulas/simpleEquations/DegToRad";
-import { radToDeg } from "../../pages/createJSON/formulas/simpleEquations/RadToDeg";
-import { numberWithCommas } from "../../pages/createJSON/formulas/simpleEquations/NumberWIthCommas";
-import { randomIntegerBetween } from "../../pages/createJSON/formulas/simpleEquations/RandomIntegerBetween";
-import { randomNumberBetween } from "../../pages/createJSON/formulas/simpleEquations/RandomNumberBetween";
-import { lerpColor as lerpColorFormula } from "../../pages/createJSON/formulas/usefulLittleThings/LerpColor";
-import { colorFamilyFormula } from "../../pages/createJSON/formulas/usefulLittleThings/ColorFamily";
+import { degToRad } from "../../formulas/simpleEquations/DegToRad";
+import { radToDeg } from "../../formulas/simpleEquations/RadToDeg";
+import { numberWithCommas } from "../../formulas/simpleEquations/NumberWithCommas";
+import { randomIntegerBetween } from "../../formulas/simpleEquations/RandomIntegerBetween";
+import { randomNumberBetween } from "../../formulas/simpleEquations/RandomNumberBetween";
+import { lerpColor as lerpColorFormula } from "../../formulas/usefulLittleThings/LerpColor";
+import { colorFamilyFormula } from "../../formulas/usefulLittleThings/ColorFamily";
 
 export const HANDY_HELPERS: RegistryRecord[] = [
   {

@@ -3,7 +3,7 @@
 import { distance } from "@utilspalooza/core/Distance";
 import { getTriangleData } from "@utilspalooza/core/GetTriangleData";
 import type { CirclePair, SceneData } from "./types";
-import type { ConstructiveGeometryDemoDef } from "../constructiveGeometryDemos";
+import type { ConstructiveGeometryDemoDef } from "./constructiveGeometryDemos";
 import {
   formatCircleObject,
   fmt,

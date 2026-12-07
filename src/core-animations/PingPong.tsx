@@ -1,7 +1,7 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { pingPong as pingPongFunction } from "@utilspalooza/core/PingPong";
-import { pingPong as pingPongFormula } from "../pages/createJSON/formulas/animation/PingPong";
-import { drawScalarMiniDemo } from "../components/MiniDemo/drawScalarMiniDemo";
+import { pingPong as pingPongFormula } from "../formulas/animation/PingPong";
+import { drawScalarMiniDemo } from "../components/MiniDemo/scalar/drawScalarMiniDemo";
 
 /**
  * Examples-page demo for the scalar `pingPong` primitive. It shares its drawing

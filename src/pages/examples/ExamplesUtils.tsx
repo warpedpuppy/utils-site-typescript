@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { AnimationClassRef, AnimationInstance } from "../../types/types";
-import type { AnimationManifest } from "../../animationManifest";
+import type { AnimationManifest } from "../../registry/animationManifest";
 
 export function getKeyAndInnerKeyFromSlug(
   siteData: AnimationManifest,

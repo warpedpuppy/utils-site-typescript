@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import animationManifest from "../../animationManifest";
+import animationManifest from "../../registry/animationManifest";
 import coreApi from "./core-api.json";
 import {
   CONCEPTS,

@@ -1,6 +1,6 @@
 import { CollisionDetectionObject } from "../types/types";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { degToRad } from "../pages/createJSON/formulas/simpleEquations/DegToRad";
+import { degToRad } from "../formulas/simpleEquations/DegToRad";
 
 export function drawDegreesToRadians(
   ctx: CanvasRenderingContext2D,

@@ -8,7 +8,8 @@ import { join } from "node:path";
 // silently break in the shipped bundle. The explicit identity lives in the
 // registry as primaryCoreExport; use that instead.
 
-const SCANNED_ROOTS = ["src/components", "src/pages", "src/services"];
+// src/formulas lived under src/pages before the restructure; keep scanning it.
+const SCANNED_ROOTS = ["src/components", "src/pages", "src/formulas", "src/hooks"];
 
 const BANNED_PATTERNS = [
   "keyFunction.name",
@@ -29,7 +30,7 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe("no Function.name reflection in user-facing code", () => {
-  it("keyFunction.name never reaches a component, page, or service", () => {
+  it("keyFunction.name never reaches a component, page, formula, or hook", () => {
     const offenders: string[] = [];
     for (const root of SCANNED_ROOTS) {
       for (const file of walk(root)) {

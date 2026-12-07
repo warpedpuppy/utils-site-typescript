@@ -1,7 +1,7 @@
 import { Circle } from "../types/shapes";
-import { circleCircle } from "../pages/createJSON/formulas/collision-detection/CircleCollision";
+import { circleCircle } from "../formulas/collision-detection/CircleCollision";
 import AnimationBaseClass from "./AnimationBaseClass";
-import { sineCurve } from "../pages/createJSON/formulas/animation/SineCurve";
+import { sineCurve } from "../formulas/animation/SineCurve";
 export function drawCircleToCircle(
   ctx: CanvasRenderingContext2D,
   circle1: Circle,

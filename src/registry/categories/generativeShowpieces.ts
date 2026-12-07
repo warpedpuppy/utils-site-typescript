@@ -1,6 +1,6 @@
 import { RegistryRecord } from "../types";
 
-import { BoidsObject } from "../../pages/createJSON/formulas/animation/Boids";
+import { BoidsObject } from "../../formulas/animation/Boids";
 import {
   FlowFieldFormula,
   FourierFormula,
@@ -14,7 +14,7 @@ import {
   SierpinskiFormula,
   SparkliesFormula,
   WaveFormula,
-} from "../../animationExtraFormulas";
+} from "../animationExtraFormulas";
 
 // Several showpieces are "pure": their math (Perlin noise, the golden angle,
 // midpoint subdivision, tip-to-tail bricks) has no @utilspalooza/core export to

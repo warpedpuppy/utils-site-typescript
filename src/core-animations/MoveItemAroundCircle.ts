@@ -1,6 +1,6 @@
 import AnimationBaseClass from "./AnimationBaseClass";
 import { findPointAroundCircle as FindPointAroundCircleFunc } from "@utilspalooza/core/FindPointAroundCircle";
-import { findPointAroundCircle as findPointAroundCircleFormula } from "../pages/createJSON/formulas/animation/FindPointAroundCircle";
+import { findPointAroundCircle as findPointAroundCircleFormula } from "../formulas/animation/FindPointAroundCircle";
 
 const ELI5 = `<h3>Pick a point on a circle, or keep moving around it.</h3>
 <p><b>findPointAroundCircle</b> takes a center point, a radius, and a percentage

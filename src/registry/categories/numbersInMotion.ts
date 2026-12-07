@@ -1,12 +1,12 @@
 import { RegistryRecord } from "../types";
 
-import { lerp as lerpFormula } from "../../pages/createJSON/formulas/animation/Lerp";
-import { inverseLerp as inverseLerpFormula } from "../../pages/createJSON/formulas/animation/InverseLerp";
-import { mapRange as mapRangeFormula } from "../../pages/createJSON/formulas/animation/MapRange";
-import { clamp as clampFormula } from "../../pages/createJSON/formulas/animation/Clamp";
-import { wrap as wrapFormula } from "../../pages/createJSON/formulas/animation/Wrap";
-import { pingPong as pingPongFormula } from "../../pages/createJSON/formulas/animation/PingPong";
-import { smoothstep as smoothstepFormula } from "../../pages/createJSON/formulas/animation/Smoothstep";
+import { lerp as lerpFormula } from "../../formulas/animation/Lerp";
+import { inverseLerp as inverseLerpFormula } from "../../formulas/animation/InverseLerp";
+import { mapRange as mapRangeFormula } from "../../formulas/animation/MapRange";
+import { clamp as clampFormula } from "../../formulas/animation/Clamp";
+import { wrap as wrapFormula } from "../../formulas/animation/Wrap";
+import { pingPong as pingPongFormula } from "../../formulas/animation/PingPong";
+import { smoothstep as smoothstepFormula } from "../../formulas/animation/Smoothstep";
 
 // Scalar primitives. These are docs-first: each shows the shared scalar
 // mini-demo (same drawing as the /api docs) and intentionally has NO CodePen

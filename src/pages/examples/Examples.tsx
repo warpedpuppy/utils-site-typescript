@@ -1,15 +1,15 @@
 import { useState, useEffect, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
-import PrimaryCanvas from "../../components/PrimaryCanvas/PrimaryCanvas";
+import PrimaryCanvas from "./PrimaryCanvas/PrimaryCanvas";
 import ExamplesUtils from "./ExamplesUtils";
 import { Nullable } from "../../types/types";
-import CreateChecklists from "../../services/CreateChecklists";
+import CreateChecklists from "./menu/CreateChecklists";
 import { useNavigate } from "react-router-dom";
 import "./Examples.scss";
 import { useParams } from "react-router-dom";
 import animationManifest, {
   AnimationManifestEntry,
-} from "../../animationManifest";
+} from "../../registry/animationManifest";
 
 function Examples() {
   const navigate = useNavigate();
