@@ -1,5 +1,5 @@
 import { Point, Nullable } from "../types/types";
-import { prefersReducedMotion } from "../motionPreference";
+import { allAnimationsPaused } from "../motionPreference";
 
 class Template {
   static t = "";
@@ -22,11 +22,11 @@ class Template {
   allowDraw: boolean = false;
   continue: boolean = true;
   /**
-   * Motion gate (mirrors AnimationBaseClass). Under an OS reduced-motion
-   * setting the loop gets ONE frame — a real still — then holds until the
+   * Motion gate (mirrors AnimationBaseClass). While "pause all animations" is
+   * on, the loop gets ONE frame — a real still — then holds until the
    * visitor presses play. Subclasses must schedule frames via this.raf().
    */
-  motionPaused: boolean = prefersReducedMotion();
+  motionPaused: boolean = allAnimationsPaused();
   protected rafId: number = 0;
   private lastFrame: Nullable<FrameRequestCallback> = null;
   private firstFrameScheduled = false;

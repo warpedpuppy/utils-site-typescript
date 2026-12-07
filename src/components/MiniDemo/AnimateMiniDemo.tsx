@@ -10,7 +10,7 @@ import {
 } from "./animateMiniDemoModel";
 import { paint } from "./drawAnimateMiniDemo";
 import { summarize } from "./animateMiniDemoSummary";
-import { prefersReducedMotion } from "../../motionPreference";
+import { allAnimationsPaused } from "../../motionPreference";
 import { MotionToggle, useMotionGate } from "./useMotionGate";
 import "./MiniDemo.scss";
 
@@ -25,9 +25,9 @@ export default function AnimateMiniDemo({
 }: AnimateMiniDemoProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [controls, setControls] = useState<AnimateControls>(DEFAULT_CONTROLS);
-  // Reduced motion: no auto-sweep until the reader asks — the elapsedMs
+  // "Pause all animations": no auto-sweep until the reader asks — the elapsedMs
   // slider scrubs the timeline by hand.
-  const [auto, setAuto] = useState(() => !prefersReducedMotion());
+  const [auto, setAuto] = useState(() => !allAnimationsPaused());
   // The ticker demo has no sweep to gate, so it gets a real play/pause.
   const { playing: tickerOn, setPlaying: setTickerOn } = useMotionGate();
   const controlsRef = useRef(controls);
@@ -43,7 +43,7 @@ export default function AnimateMiniDemo({
   useEffect(() => {
     controlsRef.current = DEFAULT_CONTROLS;
     setControls(DEFAULT_CONTROLS);
-    setAuto(!prefersReducedMotion());
+    setAuto(!allAnimationsPaused());
     setTickerFrame({ frame: 0, elapsed: 0, delta: 16.7 });
   }, [demo]);
 

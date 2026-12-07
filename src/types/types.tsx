@@ -41,7 +41,7 @@ export interface CollisionDetectionObject {
 export interface AnimationInstance {
   init(): void;
   stop(): void;
-  /** Motion gate — true while the reduced-motion hold (or a user pause) is on. */
+  /** Motion gate — true while "pause all animations" (or a user pause) is on. */
   motionPaused: boolean;
   resumeMotion(): void;
   pauseMotion(): void;

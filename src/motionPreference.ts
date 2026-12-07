@@ -1,45 +1,57 @@
 import { useEffect, useState } from "react";
 
 /**
- * Single site-wide source of truth for the OS-level "reduce motion" setting.
+ * Single site-wide source of truth for "should animations auto-play?".
  *
- * Policy (Fable review §3/§4.6): when the visitor asks for reduced motion,
- * nothing auto-plays — every animation renders one static frame and waits for
- * an explicit play. User-initiated motion (dragging a demo, pressing play,
- * scrubbing a slider) is always allowed; it's the *unrequested* sweeping that
- * gets gated.
+ * Policy: every animation auto-plays, regardless of the OS "reduce motion"
+ * setting. A visitor who wants stillness flips the site's own
+ * "pause all animations" switch (on the home page). It is remembered on the
+ * device in localStorage. While it's on, animations render one still frame
+ * and wait for an explicit play; user-initiated motion (pressing play,
+ * dragging a demo, scrubbing a slider) is always allowed.
  */
 
-const QUERY = "(prefers-reduced-motion: reduce)";
-
-function mediaQuery(): MediaQueryList | null {
-  // Guarded so this module stays importable (and classes constructible) in
-  // non-browser test environments.
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return null;
-  }
-  return window.matchMedia(QUERY);
-}
+const STORAGE_KEY = "utilspalooza:pauseAllAnimations";
+const CHANGE_EVENT = "utilspalooza:pause-all-change";
 
 /** Read the current preference. Safe anywhere, including node tests (false). */
-export function prefersReducedMotion(): boolean {
-  return mediaQuery()?.matches ?? false;
+export function allAnimationsPaused(): boolean {
+  try {
+    return typeof window !== "undefined" && window.localStorage?.getItem(STORAGE_KEY) === "1";
+  } catch {
+    return false; // storage blocked (private mode etc.) → default: play
+  }
 }
 
-/**
- * React hook: live view of the preference. Components use it to decide
- * whether to auto-play and whether to surface a play/pause control.
- */
-export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(prefersReducedMotion);
+/** Flip the site-wide switch and tell every listener on this page. */
+export function setAllAnimationsPaused(paused: boolean) {
+  try {
+    if (paused) window.localStorage.setItem(STORAGE_KEY, "1");
+    else window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // storage blocked: the change still applies to this page via the event
+  }
+  window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: paused }));
+}
 
-  useEffect(() => {
-    const mq = mediaQuery();
-    if (!mq) return;
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+/** Subscribe to changes (this tab via the custom event, other tabs via storage). */
+export function onAllAnimationsPausedChange(fn: (paused: boolean) => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const onCustom = (e: Event) => fn((e as CustomEvent<boolean>).detail);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) fn(e.newValue === "1");
+  };
+  window.addEventListener(CHANGE_EVENT, onCustom);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, onCustom);
+    window.removeEventListener("storage", onStorage);
+  };
+}
 
-  return reduced;
+/** React hook: live view of the preference. */
+export function useAllAnimationsPaused(): boolean {
+  const [paused, setPaused] = useState(allAnimationsPaused);
+  useEffect(() => onAllAnimationsPausedChange(setPaused), []);
+  return paused;
 }

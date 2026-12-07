@@ -1,6 +1,6 @@
 import { Nullable } from "../types/types";
 import { Point } from "../types/shapes";
-import { prefersReducedMotion } from "../motionPreference";
+import { allAnimationsPaused } from "../motionPreference";
 
 class AnimationBaseClass {
   static t = "";
@@ -24,12 +24,12 @@ class AnimationBaseClass {
   /** Stored RAF id so we can cancel it on stop(). */
   private rafId: number = 0;
   /**
-   * Motion gate. When the OS asks for reduced motion, the loop is allowed ONE
+   * Motion gate. When "pause all animations" is on, the loop is allowed ONE
    * frame (so the canvas shows a real still of the animation) and then holds
    * until the visitor presses play. raf() always remembers the latest frame
    * callback, so pause/resume works mid-flight for any subclass.
    */
-  motionPaused: boolean = prefersReducedMotion();
+  motionPaused: boolean = allAnimationsPaused();
   private lastFrame: Nullable<FrameRequestCallback> = null;
   private firstFrameScheduled = false;
 

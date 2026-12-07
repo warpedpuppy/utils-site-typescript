@@ -46,7 +46,7 @@ describe("pens-examples.ts consolidation", () => {
 });
 
 // ─── Motion-gate rule: frames go through this.raf(), never raw rAF ──────────
-// The base classes' raf() implements the reduced-motion gate (one still frame,
+// The base classes' raf() implements the "pause all animations" gate (one still frame,
 // then hold until the visitor presses play) and pause/resume. A subclass that
 // calls requestAnimationFrame directly silently bypasses that gate — an a11y
 // regression no other test would catch.

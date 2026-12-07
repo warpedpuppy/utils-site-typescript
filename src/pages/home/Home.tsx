@@ -1,17 +1,36 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import "./Home.scss";
 import MoveObjectToDestinationPoint from "./home-animation/HomeAnimation";
 import CopyInstall from "../../components/CopyInstall/CopyInstall";
+import {
+  setAllAnimationsPaused,
+  useAllAnimationsPaused,
+} from "../../motionPreference";
 
 function Home() {
+  const allPaused = useAllAnimationsPaused();
+  const instanceRef = useRef<MoveObjectToDestinationPoint | null>(null);
+
   useEffect(() => {
     let instance = new MoveObjectToDestinationPoint(
       "home-page--canvas-container"
     );
+    instanceRef.current = instance;
     instance.init();
-    return () => instance.stop();
+    return () => {
+      instanceRef.current = null;
+      instance.stop();
+    };
   }, []);
+
+  // The site-wide switch also freezes/unfreezes the animation behind it, live.
+  useEffect(() => {
+    const instance = instanceRef.current;
+    if (!instance) return;
+    if (allPaused) instance.pauseMotion();
+    else instance.resumeMotion();
+  }, [allPaused]);
   return (
     <section id="home-page">
       <Helmet>
@@ -30,6 +49,14 @@ function Home() {
             <a href="/examples">Browse examples</a>
             <a className="home-secondary-link" href="/api">View API</a>
           </div>
+          <button
+            type="button"
+            className="home-pause-all"
+            aria-pressed={allPaused}
+            onClick={() => setAllAnimationsPaused(!allPaused)}
+          >
+            {allPaused ? "▶ play all animations" : "❚❚ pause all animations"}
+          </button>
         </div>
       </div>
       <div id="home-page--canvas-container"></div>

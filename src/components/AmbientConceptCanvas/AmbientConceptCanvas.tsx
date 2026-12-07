@@ -1,15 +1,15 @@
 // The single reusable ambient vignette host for the /api comic surfaces:
 // newsstand chapter covers and issue mastheads both mount this, keyed by
 // concept id (zero duplicated scenes). Decorative only — aria-hidden, never a
-// CodePen source. Reduced motion renders one expressive still and never loops;
+// CodePen source. "Pause all animations" renders one expressive still and never loops;
 // callers wrap it in LazyMount so off-screen covers are fully unmounted and
 // their rAF loops cancelled.
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "../../motionPreference";
+import { allAnimationsPaused } from "../../motionPreference";
 import { CONCEPT_SCENES } from "./drawConceptScenes";
 import "./AmbientConceptCanvas.scss";
 
-// The t (seconds) a reduced-motion still is painted at. Chosen so every scene
+// The t (seconds) a paused still is painted at. Chosen so every scene
 // shows its idea mid-action (collision burst firing, ball mid-bounce) rather
 // than a dead t=0 frame.
 const STILL_TIME = 0.9;
@@ -37,7 +37,7 @@ export default function AmbientConceptCanvas({ conceptId }: { conceptId: string 
       scene(ctx, w, h, t);
     };
 
-    if (prefersReducedMotion()) {
+    if (allAnimationsPaused()) {
       // One still frame; repaint on resize so the composition stays correct.
       const repaint = () => paint(STILL_TIME);
       const raf = requestAnimationFrame(repaint);
