@@ -25,8 +25,10 @@ Studio-only projects are separate from `/examples` and live in
 1. Add or expose a module-level exported `draw*` helper in the matching `src/core-animations/*`
    file when the pen should be canonical.
 2. Update the matching payload file (`src/pages/studio/pens-examples.ts` or
-   `src/pages/studio/pens.ts`) so the CodePen JS embeds that helper via `.toString()` plus any
-   support helpers it references.
+   `src/pages/studio/pens.ts`) so the CodePen JS embeds that helper (plus any support
+   helpers it references) from `CODEPEN_FUNCTION_SOURCES`. New helpers go in
+   `scripts/codepen-source-manifest.mjs`; then run `node scripts/generate-codepen-sources.mjs`.
+   See "The CodePen Code" in the root README for why.
 3. Update the record's `pen` status in `src/registry/categories/*.ts`.
 4. Run:
 

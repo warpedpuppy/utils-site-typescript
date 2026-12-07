@@ -21,6 +21,19 @@ Utilspalooza is both:
 
 The site teaches the math visually. The packages expose the reusable pieces.
 
+## The Big Goal: One Copy Of Everything
+
+*("One ring to rule them all.")*
+
+Every formula and every animation exists in **exactly one place**. The site, the
+npm package, the Copy Code page, and the "open in CodePen" links all use that one
+copy. If you catch yourself copying code from one file into another, stop and
+import it instead.
+
+The one place this *looks* broken is the CodePen code, which lives in a big
+committed file. It isn't really a second copy — see
+[The CodePen Code: Generated, Not Hand-Copied](#the-codepen-code-generated-not-hand-copied).
+
 ## Packages
 
 ### `@utilspalooza/core`
@@ -81,6 +94,9 @@ The site is the proof layer:
 
 ## Architecture
 
+A cleanup is in progress to make this layout easier to follow: see
+[CODE-CLEANUP-PLAN.md](CODE-CLEANUP-PLAN.md).
+
 ```text
 packages/
 ├── core/                 pure math package: @utilspalooza/core
@@ -93,15 +109,20 @@ packages/
     └── dist/             tsup output
 
 src/
-├── core-animations/      website demo classes
+├── core-animations/      one class per example animation (what /examples plays)
+├── formulas/             formula wrappers shown on the Copy Code page and in code modals
+├── registry/             the list of every animation, one record each (drives the menus)
+├── hooks/                shared settings, e.g. "pause all animations"
+├── components/           pieces used on more than one page
 ├── pages/
-│   ├── examples/         examples page
-│   ├── createJSON/       copy-code/recipes page
+│   ├── home/             home page
+│   ├── examples/         examples page (stage, menu)
+│   ├── createJSON/       Copy Code page
 │   ├── api/              API docs page
-│   ├── studio/           studio projects
+│   ├── studio/           studio projects + CodePen code
+│   ├── quickstart/       start-here page
 │   └── about/            about page
-├── components/
-├── SiteData.ts           examples table of contents
+├── styles/               shared SCSS (the comic look)
 └── types/
 ```
 
@@ -156,7 +177,11 @@ tests in `src/registry/registry.test.ts` fail if a record is missing a pen, a
 Every visible animation also needs its CodePen entry in
 `src/pages/studio/pens-examples.ts`: the entry's `key` must match the
 animation's slug (`static l`), and its `js` embeds the standalone `drawX()`
-verbatim via `.toString()` so the pen and the example cannot drift.
+from the generated CodePen sources (see
+[The CodePen Code](#the-codepen-code-generated-not-hand-copied)), so the pen and
+the example cannot drift. If you add a new function to a pen, add it to
+`scripts/codepen-source-manifest.mjs` and run
+`node scripts/generate-codepen-sources.mjs`.
 
 Each class should:
 
@@ -165,9 +190,70 @@ Each class should:
 - include a useful plain-English explanation
 - cleanly stop its animation loop
 - schedule every frame through `this.raf(...)`, never `requestAnimationFrame`
-  directly — `raf()` is where the reduced-motion gate and pause/resume live,
+  directly — `raf()` is where the "pause all animations" gate and pause/resume live,
   and a source-scan test in `src/core-animations/core-animations.test.ts`
   fails on any direct call
+
+## The CodePen Code: Generated, Not Hand-Copied
+
+Every example has an "open in CodePen" button. CodePen needs plain JavaScript
+in one piece, so the site can't just hand it our TypeScript modules.
+
+**What happens:**
+
+1. `scripts/generate-codepen-sources.mjs` reads the **real** source files, the
+   same ones the site runs (`packages/core/src/` and `src/core-animations/`).
+   It pulls out each function and converts it to plain JavaScript.
+2. It writes the results into one file:
+   `src/pages/studio/generatedCodepenSources.ts`. That file is committed, so it
+   *looks* hardcoded, but nobody ever edits it by hand.
+3. The pen files (`src/pages/studio/pens-examples.ts` and `pens.ts`) drop those
+   generated functions into each pen.
+
+**Why it can't go stale:**
+
+- `src/pages/studio/generated-codepen-sources.test.ts` regenerates everything
+  from source and **fails if the committed file differs by even one
+  character**. Change a function and forget to regenerate, and the tests go
+  red. The fix is one command: `node scripts/generate-codepen-sources.mjs`.
+- The same test checks that every generated function is valid JavaScript, and
+  bans `.toString()` from the pen files (see the history below).
+- `src/production-contract.test.ts` builds the real, minified site, opens
+  `/studio` in a headless browser, grabs the exact code CodePen would receive,
+  and runs it.
+- CI runs all of these on every push, so nothing ships if a pen is stale or
+  broken.
+
+**Why it's done this way (the history):**
+
+Originally the pens were built while the site was running, by calling
+`.toString()` on the site's own functions. That looked like perfect one-copy
+code. Our tests passed, but they only ever checked the readable source code,
+**before** Vite minified it.
+
+The live site is minified. Minifying renames functions to short names like `a`
+and `b`. So on the live site `.toString()` returned renamed code, while the
+rest of each pen still called the original names. **49 of 51 pens crashed on
+CodePen**, and no test noticed, because no test looked at the minified site
+people actually use.
+
+The fix had two halves:
+
+1. Generate the CodePen code from the source **before** minifying, so the
+   names survive.
+2. Add the production test above, which checks the minified site itself.
+
+**So is this a second copy?**
+
+Only the way a compiled file is a copy. A machine makes it from the one real
+source, a test compares it to that source on every run, and you never edit it.
+It can't quietly drift.
+
+One honest exception: the small setup code in each pen (making the canvas, the
+animation loop, the sliders) is handwritten in the pen files, because a
+standalone pen needs it and the site doesn't. The math and drawing code, the
+part each pen exists to teach, is never retyped. The runtime tests boot every
+pen to make sure that setup code still works.
 
 ## Adding A Drop-In Effect
 
